@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Duyzz - Dibuat oleh Bagasnoorilham</title>
+    <style>
+        /* Pengaturan Dasar (CSS) */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1e1e2e;
+            color: #ffffff;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .chat-container {
+            width: 100%;
+            max-width: 600px;
+            background-color: #2a2a3c;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 80vh;
+        }
+
+        .chat-header {
+            background-color: #4e4eff;
+            padding: 20px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .chat-header span {
+            background: #fff;
+            color: #4e4eff;
+            padding: 2px 8px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+        }
+
+        .chat-box {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        /* Gaya Pesan */
+        .message {
+            max-width: 80%;
+            padding: 12px 18px;
+            border-radius: 15px;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .user-msg {
+            align-self: flex-end;
+            background-color: #4e4eff;
+            color: white;
+            border-bottom-right-radius: 2px;
+        }
+
+        .ai-msg {
+            align-self: flex-start;
+            background-color: #3b3b4f;
+            color: #e0e0e0;
+            border-bottom-left-radius: 2px;
+        }
+
+        .input-area {
+            padding: 20px;
+            background-color: #232333;
+            display: flex;
+            gap: 10px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 12px;
+            border-radius: 25px;
+            border: none;
+            background-color: #38384d;
+            color: white;
+            outline: none;
+        }
+
+        input[type="text"]::placeholder {
+            color: #888;
+        }
+
+        button {
+            padding: 12px 25px;
+            border-radius: 25px;
+            border: none;
+            background-color: #4e4eff;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background-color: #3a3ad6;
+        }
+
+        /* Gaya Loading */
+        .typing-indicator {
+            font-style: italic;
+            color: #888;
+            font-size: 0.8rem;
+            margin-left: 10px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="chat-container">
+        <div class="chat-header">
+            AI Duyzz <span>Online</span>
+        </div>
+        
+        <div class="chat-box" id="chatBox">
+            <div class="message ai-msg">
+                Halo! Saya adalah <strong>Duyzz</strong>. Ada yang bisa saya bantu hari ini?
+            </div>
+        </div>
+
+        <div class="input-area">
+            <input type="text" id="userInput" placeholder="Tanyakan sesuatu..." autocomplete="off">
+            <button onclick="sendMessage()">Kirim</button>
+        </div>
+    </div>
+
+    <script>
+        const chatBox = document.getElementById('chatBox');
+        const userInput = document.getElementById('userInput');
+
+        // Fungsi untuk menangani pengiriman pesan
+        function sendMessage() {
+            const text = userInput.value.trim();
+            if (text === "") return;
+
+            // Tampilkan pesan user
+            addMessage(text, 'user-msg');
+            userInput.value = '';
+
+            // Tampilkan efek "Mengetik..."
+            showTyping();
+
+            // Simulasi jeda sebelum AI menjawab (1 detik)
+            setTimeout(() => {
+                hideTyping();
+                const response = getAIResponse(text);
+                addMessage(response, 'ai-msg');
+            }, 1000);
+        }
+
+        // Tekan Enter untuk mengirim
+        userInput.addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                sendMessage();
+            }
+        });
+
+        // Fungsi Logika AI (Otak dari AI ini)
+        function getAIResponse(input) {
+            input = input.toLowerCase();
+
+            // 1. Jawab Siapa yang membuat
+            if (input.includes("siapa yg buat") || input.includes("siapa yang buat") || input.includes("pencipta") || input.includes("created by")) {
+                return "Saya dibuat oleh <strong>bagasnoorilham</strong>.";
+            }
+
+            // 2. Jawab Nama AI
+            if (input.includes("nama kamu") || input.includes("nama lu") || input.includes("siapa kamu")) {
+                return "Nama saya adalah <strong>Duyzz</strong>.";
+            }
+
+            // 3. Jawab Sapaan
+            if (input.includes("halo") || input.includes("hai") || input.includes("hello")) {
+                return "Halo juga! Sehatkah kamu hari ini?";
+            }
+
+            // 4. Jawab untuk pertanyaan lainnya (Simulasi)
+            // Karena ini adalah website statis, saya memberikan jawaban umum.
+            // Jika Anda ingin menjawab SEMUA pertanyaan dengan pintar, Anda perlu menghubungkan ini ke API OpenAI (ChatGPT).
+            return "Pertanyaan yang menarik! Saat ini saya masih dalam tahap pengembangan oleh <strong>bagasnoorilham</strong>, jadi saya belum bisa menjawab pertanyaan spesifik itu secara detail, tapi saya terus belajar!";
+        }
+
+        // Fungsi Tambahan UI
+        function addMessage(text, className) {
+            const div = document.createElement('div');
+            div.classList.add('message', className);
+            div.innerHTML = text;
+            chatBox.appendChild(div);
+            chatBox.scrollTop = chatBox.scrollHeight; // Auto scroll ke bawah
+        }
+
+        function showTyping() {
+            const indicator = document.createElement('div');
+            indicator.id = 'typing';
+            indicator.classList.add('typing-indicator');
+            indicator.innerText = 'Duyzz sedang mengetik...';
+            indicator.style.display = 'block';
+            chatBox.appendChild(indicator);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function hideTyping() {
+            const indicator = document.getElementById('typing');
+            if (indicator) {
+                indicator.remove();
+            }
+        }
+    </script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Duyzz - Dibuat oleh Bagasnoorilham</title>
+    <style>
+        /* Pengaturan Dasar (CSS) */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1e1e2e;
+            color: #ffffff;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .chat-container {
+            width: 100%;
+            max-width: 600px;
+            background-color: #2a2a3c;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 80vh;
+        }
+
+        .chat-header {
+            background-color: #4e4eff;
+            padding: 20px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .chat-header span {
+            background: #fff;
+            color: #4e4eff;
+            padding: 2px 8px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+        }
+
+        .chat-box {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        /* Gaya Pesan */
+        .message {
+            max-width: 80%;
+            padding: 12px 18px;
+            border-radius: 15px;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .user-msg {
+            align-self: flex-end;
+            background-color: #4e4eff;
+            color: white;
+            border-bottom-right-radius: 2px;
+        }
+
+        .ai-msg {
+            align-self: flex-start;
+            background-color: #3b3b4f;
+            color: #e0e0e0;
+            border-bottom-left-radius: 2px;
+        }
+
+        .input-area {
+            padding: 20px;
+            background-color: #232333;
+            display: flex;
+            gap: 10px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 12px;
+            border-radius: 25px;
+            border: none;
+            background-color: #38384d;
+            color: white;
+            outline: none;
+        }
+
+        input[type="text"]::placeholder {
+            color: #888;
+        }
+
+        button {
+            padding: 12px 25px;
+            border-radius: 25px;
+            border: none;
+            background-color: #4e4eff;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background-color: #3a3ad6;
+        }
+
+        /* Gaya Loading */
+        .typing-indicator {
+            font-style: italic;
+            color: #888;
+            font-size: 0.8rem;
+            margin-left: 10px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="chat-container">
+        <div class="chat-header">
+            AI Duyzz <span>Online</span>
+        </div>
+        
+        <div class="chat-box" id="chatBox">
+            <div class="message ai-msg">
+                Halo! Saya adalah <strong>Duyzz</strong>. Ada yang bisa saya bantu hari ini?
+            </div>
+        </div>
+
+        <div class="input-area">
+            <input type="text" id="userInput" placeholder="Tanyakan sesuatu..." autocomplete="off">
+            <button onclick="sendMessage()">Kirim</button>
+        </div>
+    </div>
+
+    <script>
+        const chatBox = document.getElementById('chatBox');
+        const userInput = document.getElementById('userInput');
+
+        // Fungsi untuk menangani pengiriman pesan
+        function sendMessage() {
+            const text = userInput.value.trim();
+            if (text === "") return;
+
+            // Tampilkan pesan user
+            addMessage(text, 'user-msg');
+            userInput.value = '';
+
+            // Tampilkan efek "Mengetik..."
+            showTyping();
+
+            // Simulasi jeda sebelum AI menjawab (1 detik)
+            setTimeout(() => {
+                hideTyping();
+                const response = getAIResponse(text);
+                addMessage(response, 'ai-msg');
+            }, 1000);
+        }
+
+        // Tekan Enter untuk mengirim
+        userInput.addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                sendMessage();
+            }
+        });
+
+        // Fungsi Logika AI (Otak dari AI ini)
+        function getAIResponse(input) {
+            input = input.toLowerCase();
+
+            // 1. Jawab Siapa yang membuat
+            if (input.includes("siapa yg buat") || input.includes("siapa yang buat") || input.includes("pencipta") || input.includes("created by")) {
+                return "Saya dibuat oleh <strong>bagasnoorilham</strong>.";
+            }
+
+            // 2. Jawab Nama AI
+            if (input.includes("nama kamu") || input.includes("nama lu") || input.includes("siapa kamu")) {
+                return "Nama saya adalah <strong>Duyzz</strong>.";
+            }
+
+            // 3. Jawab Sapaan
+            if (input.includes("halo") || input.includes("hai") || input.includes("hello")) {
+                return "Halo juga! Sehatkah kamu hari ini?";
+            }
+
+            // 4. Jawab untuk pertanyaan lainnya (Simulasi)
+            // Karena ini adalah website statis, saya memberikan jawaban umum.
+            // Jika Anda ingin menjawab SEMUA pertanyaan dengan pintar, Anda perlu menghubungkan ini ke API OpenAI (ChatGPT).
+            return "Pertanyaan yang menarik! Saat ini saya masih dalam tahap pengembangan oleh <strong>bagasnoorilham</strong>, jadi saya belum bisa menjawab pertanyaan spesifik itu secara detail, tapi saya terus belajar!";
+        }
+
+        // Fungsi Tambahan UI
+        function addMessage(text, className) {
+            const div = document.createElement('div');
+            div.classList.add('message', className);
+            div.innerHTML = text;
+            chatBox.appendChild(div);
+            chatBox.scrollTop = chatBox.scrollHeight; // Auto scroll ke bawah
+        }
+
+        function showTyping() {
+            const indicator = document.createElement('div');
+            indicator.id = 'typing';
+            indicator.classList.add('typing-indicator');
+            indicator.innerText = 'Duyzz sedang mengetik...';
+            indicator.style.display = 'block';
+            chatBox.appendChild(indicator);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function hideTyping() {
+            const indicator = document.getElementById('typing');
+            if (indicator) {
+                indicator.remove();
+            }
+        }
+    </script>
+
+</body>
+</html>
